@@ -1,0 +1,23 @@
+<p>Display todo works</p>
+
+<ul>
+  <li *ngFor="let todo of todo$ | async">
+    <ng-container *ngIf="editId!=todo.id else #editMode">
+      <input
+        type="checkbox"
+        [checked]="todo.completed"
+        (change)="onChangeStatus(todo.id)"
+      />
+      <span [style.textDecoration]="todo.completed ? 'line-through' : 'none'">{{
+        todo.title
+      }}</span>
+      <button type="button" (click)="onDeleteTodo(todo.id)">Delete</button>
+      <button type="button" (click)="onEdit(todo.id, todo.title)">Edit</button>
+    </ng-container>
+    <ng-template #editMode>
+      <input type="text" [(ngModel)]="editTitle" />
+      <button type="button" (click)="onSave(todo.id)">Save</button>
+      <button type="button" (click)="onCancel()">Cancel</button>
+    </ng-template>
+  </li>
+</ul>
